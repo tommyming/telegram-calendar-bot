@@ -1,0 +1,22 @@
+[Unit]
+Description=Telegram Calendar Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=REPLACE_WITH_YOUR_USERNAME
+WorkingDirectory=/home/REPLACE_WITH_YOUR_USERNAME/telegram-calendar-bot
+EnvironmentFile=/home/REPLACE_WITH_YOUR_USERNAME/telegram-calendar-bot/.env
+
+ExecStart=/home/REPLACE_WITH_YOUR_USERNAME/telegram-calendar-bot/.venv/bin/python main.py
+
+Restart=on-failure
+RestartSec=10
+
+# Ensure stdout/stderr go to journald.
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
